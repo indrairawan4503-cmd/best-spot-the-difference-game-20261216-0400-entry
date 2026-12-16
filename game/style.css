@@ -1,0 +1,244 @@
+/* The Lantern Market Twins — deep indigo night, amber lantern glow. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 500px at 50% -120px, #3a2a63 0%, rgba(58, 42, 99, 0) 60%),
+    linear-gradient(180deg, #141a40 0%, #1d1440 55%, #120e2e 100%);
+  color: #f7ecd2;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  justify-content: center;
+}
+
+#wrap {
+  width: 1252px;
+  max-width: 100vw;
+  padding: 10px 14px 8px;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 76px;
+}
+
+#titleBlock { min-width: 330px; }
+
+h1 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: 0.4px;
+  color: #ffd98a;
+  text-shadow: 0 2px 14px rgba(255, 150, 60, 0.45);
+  white-space: nowrap;
+}
+
+#sceneLine {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff3cf;
+  margin-top: 2px;
+}
+
+#sceneCount {
+  font-size: 13.5px;
+  color: #c9bce8;
+  font-style: italic;
+}
+
+#counterPill {
+  font-size: 33px;
+  font-weight: bold;
+  color: #10203a;
+  background: linear-gradient(180deg, #ffe9a8, #ffc93c);
+  border: 3px solid #fff3cf;
+  border-radius: 999px;
+  padding: 8px 30px;
+  box-shadow: 0 4px 22px rgba(255, 180, 60, 0.5);
+  white-space: nowrap;
+}
+
+#rightBlock {
+  min-width: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+#scoreLine { font-size: 19px; font-weight: bold; color: #ffe9b8; }
+#streakText { color: #2fd4c4; }
+
+#buttons { display: flex; gap: 7px; }
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffe9b8;
+  background: #34255e;
+  border: 2px solid #8a6fd0;
+  border-radius: 999px;
+  padding: 4px 15px;
+  cursor: pointer;
+}
+
+button:hover { background: #453273; border-color: #ffd23f; }
+
+#dots { display: flex; gap: 6px; }
+
+.dot {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 15px;
+  background: #241a4a;
+  border-color: #5d4a9a;
+  color: #c9bce8;
+}
+
+.dot.active {
+  background: #ffc93c;
+  border-color: #fff3cf;
+  color: #10203a;
+}
+
+.dot.cleared {
+  background: #0aa86e;
+  border-color: #7fe8c0;
+  color: #ffffff;
+}
+
+.dot.cleared.active { background: #ffc93c; color: #10203a; }
+
+#timerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+
+#timerTrack {
+  flex: 1;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1.5px solid rgba(255, 217, 138, 0.5);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #2fd4c4, #7ed957);
+  border-radius: 999px;
+  transition: width 0.15s linear;
+}
+
+.timer-fill.warn { background: linear-gradient(90deg, #ffb03a, #ffc93c); }
+.timer-fill.danger { background: linear-gradient(90deg, #ff3b4e, #ff8a3c); }
+
+#timerText {
+  font-size: 21px;
+  font-weight: bold;
+  min-width: 58px;
+  text-align: right;
+  color: #ffe9b8;
+}
+
+#stageWrap { position: relative; width: 1224px; margin: 0 auto; }
+
+#stage {
+  display: block;
+  width: 1224px;
+  height: 580px;
+  cursor: crosshair;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 32, 0.45);
+  border-radius: 14px;
+}
+
+#overlay.hidden { display: none; }
+
+#overlayCard {
+  background: linear-gradient(180deg, #2c1e5c, #1d1440);
+  border: 3px solid #ffd23f;
+  border-radius: 20px;
+  padding: 26px 44px;
+  text-align: center;
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.6);
+  max-width: 560px;
+}
+
+#overlayCard h2 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  color: #ffd98a;
+}
+
+#overlayCard p { margin: 0 0 18px; font-size: 18px; color: #f7ecd2; }
+
+#overlayBtn {
+  font-size: 19px;
+  padding: 9px 28px;
+  background: linear-gradient(180deg, #ffe9a8, #ffc93c);
+  color: #10203a;
+  border-color: #fff3cf;
+}
+
+#toast {
+  margin-top: 9px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: bold;
+  border-radius: 999px;
+  padding: 6px 22px;
+  text-align: center;
+  background: rgba(52, 37, 94, 0.75);
+  border: 2px solid #5d4a9a;
+  color: #f7ecd2;
+}
+
+#toast.found {
+  background: linear-gradient(180deg, #0d7a52, #0aa86e);
+  border-color: #7fe8c0;
+  color: #ffffff;
+}
+
+#toast.wrong {
+  background: linear-gradient(180deg, #8a1f30, #c22e42);
+  border-color: #ff9aa8;
+  color: #ffffff;
+}
+
+#toast.hint {
+  background: linear-gradient(180deg, #8a6414, #c2921e);
+  border-color: #ffd23f;
+  color: #fff8e0;
+}
+
+#help {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #a99ad0;
+}
+
+#help b { color: #ffe9b8; }

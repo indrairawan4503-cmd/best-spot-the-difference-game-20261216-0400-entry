@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Market Twins — 6 scenes, 52 differences, magnifier + keyboard play</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="hud">
+    <div id="titleBlock">
+      <h1>The Lantern Market Twins</h1>
+      <div id="sceneLine"><span id="sceneName"></span></div>
+      <div id="sceneCount"></div>
+    </div>
+    <div id="counterPill">Found 0/7 · 7 left</div>
+    <div id="rightBlock">
+      <div id="scoreLine"><span id="scoreText">Score 0</span> <span id="streakText"></span></div>
+      <div id="buttons">
+        <button id="hintBtn" type="button">Hint (3)</button>
+        <button id="restartBtn" type="button">Restart</button>
+        <button id="muteBtn" type="button">Sound on</button>
+      </div>
+      <nav id="dots" aria-label="Scenes"></nav>
+    </div>
+  </header>
+  <div id="timerRow">
+    <div id="timerTrack"><div id="timerBar" class="timer-fill"></div></div>
+    <div id="timerText">180s</div>
+  </div>
+  <div id="stageWrap">
+    <canvas id="stage" width="1224" height="580"></canvas>
+    <div id="overlay" class="hidden">
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Scene clear!</h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Next scene (N)</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast info"></div>
+  <footer id="help">
+    Click either panel to mark · hold <b>Shift</b> or press <b>Z</b> for the magnifier ·
+    arrows/WASD + <b>Enter</b> to mark by keyboard · <b>H</b> hint · <b>R</b> restart ·
+    <b>N</b> next · <b>1–6</b> pick scene · <b>M</b> mute · wrong click −5s
+  </footer>
+</main>
+<script src="src/scene-catalogue.js"></script>
+<script src="src/paint-props.js"></script>
+<script src="src/paint-scenes-market.js"></script>
+<script src="src/paint-scenes-festival.js"></script>
+<script src="src/game-state.js"></script>
+<script src="src/audio-chimes.js"></script>
+<script src="src/hud-and-overlays.js"></script>
+<script src="src/input-controls.js"></script>
+<script src="src/screenshot-states.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
